@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: novacart-frontend
+  namespace: novacart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: novacart-frontend
+  template:
+    metadata:
+      labels:
+        app: novacart-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: novacart-frontend:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /nginx-health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /nginx-health
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: novacart-frontend
+  namespace: novacart
+spec:
+  type: NodePort
+  selector:
+    app: novacart-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080

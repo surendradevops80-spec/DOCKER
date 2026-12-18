@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: novacart-api
+  namespace: novacart
+  labels:
+    app: novacart-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: novacart-api
+  template:
+    metadata:
+      labels:
+        app: novacart-api
+    spec:
+      containers:
+        - name: api
+          image: novacart-api:1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 8000
+
+          env:
+            - name: APP_NAME
+              value: NovaCart
+
+            - name: APP_VERSION
+              value: "1.0.0"
+
+            - name: ENVIRONMENT
+              value: kubernetes
+
+            - name: CACHE_TTL
+              value: "60"
+
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: novacart-secrets
+                  key: DB_PASSWORD
+
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: novacart-secrets
+                  key: REDIS_PASSWORD
+
+            - name: DATABASE_URL
+              value: "postgresql+psycopg://novacart:$(DB_PASSWORD)@novacart-postgres:5432/novacart"
+
+            - name: REDIS_URL
+              value: "redis://:$(REDIS_PASSWORD)@novacart-redis:6379/0"
+
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: novacart-api
+  namespace: novacart
+spec:
+  type: ClusterIP
+  selector:
+    app: novacart-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
