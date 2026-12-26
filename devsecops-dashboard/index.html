@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise DevSecOps Command Center</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: #e5e7eb;
+    padding: 25px;
+}
+
+.container { max-width: 1250px; margin: auto; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 27px; color: #fff; }
+.subtitle { color: #94a3b8; margin-top: 8px; }
+
+.demo {
+    background: #713f12;
+    color: #fde68a;
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.section-title {
+    margin: 28px 0 15px;
+    font-size: 18px;
+    color: #93c5fd;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background: #172235;
+    border: 1px solid #293a52;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.card h3 {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.value {
+    font-size: 27px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.green { color: #4ade80; }
+.yellow { color: #facc15; }
+.red { color: #f87171; }
+.blue { color: #60a5fa; }
+
+.panel {
+    background: #172235;
+    border: 1px solid #293a52;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 14px 10px;
+    text-align: left;
+    border-bottom: 1px solid #293a52;
+    font-size: 13px;
+}
+
+th { color: #93c5fd; }
+
+.status {
+    font-weight: bold;
+    color: #4ade80;
+}
+
+.warning { color: #facc15; }
+
+.timeline {
+    border-left: 2px solid #3b82f6;
+    margin: 15px 0 5px 8px;
+    padding-left: 20px;
+}
+
+.event { margin-bottom: 20px; }
+.event strong { color: #fff; }
+.event p { color: #94a3b8; font-size: 13px; margin-top: 5px; }
+
+footer {
+    margin-top: 30px;
+    padding: 18px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #293a52;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <h1>Enterprise DevSecOps Command Center</h1>
+    <p class="subtitle">Application Delivery | Security | Reliability | Observability</p>
+  </div>
+  <span class="demo">DEMO / LAB ENVIRONMENT</span>
+</header>
+
+<h2 class="section-title">01. CI/CD Pipeline Overview</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>BUILD STATUS</h3>
+    <div class="value green">SUCCESS</div>
+  </div>
+
+  <div class="card">
+    <h3>TEST EXECUTION</h3>
+    <div class="value green">98.5%</div>
+  </div>
+
+  <div class="card">
+    <h3>DEPLOYMENT</h3>
+    <div class="value green">HEALTHY</div>
+  </div>
+
+  <div class="card">
+    <h3>RELEASE VERSION</h3>
+    <div class="value blue">v1.0.0</div>
+  </div>
+</div>
+
+<h2 class="section-title">02. DevSecOps Security Gates</h2>
+
+<div class="grid">
+  <div class="card">
+    <h3>SECRET SCANNING</h3>
+    <div class="value green">PASSED</div>
+    <p class="subtitle">Demo result – Gitleaks</p>
+  </div>
+
+  <div class="card">
+    <h3>DEPENDENCY SCANNING</h3>
+    <div class="value green">PASSED</div>
+    <p class="subtitle">Demo result – SCA</p>
+  </div>
+
+  <div class="card">
+    <h3>CONTAINER SCANNING</h3>
+    <div class="value yellow">REVIEW</div>
+    <p class="subtitle">Demo result – Image scan</p>
+  </div>
+
+  <div class="card">
+    <h3>ARTIFACT SECURITY</h3>
+    <div class="value green">VERIFIED</div>
+    <p class="subtitle">Demo result – Release gate</p>
+  </div>
+</div>
+
+<h2 class="section-title">03. Infrastructure & Runtime</h2>
+
+<div class="panel">
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Environment</th>
+  <th>Status</th>
+  <th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Docker Container</td>
+  <td>Development</td>
+  <td class="status">Running</td>
+  <td>Platform Team</td>
+</tr>
+<tr>
+  <td>Application API</td>
+  <td>Development</td>
+  <td class="status">Healthy</td>
+  <td>Application Team</td>
+</tr>
+<tr>
+  <td>Security Policy</td>
+  <td>CI/CD</td>
+  <td class="status">Enabled</td>
+  <td>Security Team</td>
+</tr>
+<tr>
+  <td>Monitoring</td>
+  <td>Development</td>
+  <td class="warning">Demo Data</td>
+  <td>SRE Team</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 class="section-title">04. Release & Incident Timeline</h2>
+
+<div class="panel">
+<div class="timeline">
+
+  <div class="event">
+    <strong>Source Code Validation</strong>
+    <p>Repository and branch validation completed.</p>
+  </div>
+
+  <div class="event">
+    <strong>Security Validation</strong>
+    <p>Static checks and security gates represented for this lab.</p>
+  </div>
+
+  <div class="event">
+    <strong>Container Image Build</strong>
+    <p>Application packaged into a Docker image.</p>
+  </div>
+
+  <div class="event">
+    <strong>Application Deployment</strong>
+    <p>Container started and application endpoint verified.</p>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  Enterprise DevSecOps Lab | Docker Containerized Application
+  <br><br>
+  Dashboard values are illustrative and are not connected to live monitoring systems.
+</footer>
+
+</div>
+</body>
+</html>
+
